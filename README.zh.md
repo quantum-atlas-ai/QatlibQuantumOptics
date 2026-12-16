@@ -7,20 +7,32 @@
 </div>
 
 > [!WARNING]
-> **快速迭代中，尚不稳定。** 通过本地测试和逐条评审的成果会直接进入 `main`，此时整仓检查可能仍在运行。模块路径、定理陈述和证明范围都可能变化。需要复现时，请固定到已验证的提交。
+> **快速迭代中，尚不稳定。** 通过本地验证和逐条评审的成果会直接进入 `main`，此时整仓检查可能仍在运行。模块路径、定理陈述和证明范围都可能变化。需要复现时，请固定到已验证的提交。
 
 本库研究光子态及其物理操控方式，涵盖光与物质的相互作用、量子硬件模型和几何相位。
 
-目前可以查阅[候选文献](workflow/candidates.csv)。本库尚未发布论文对应的 Lean 结果，[已核定的原文清单](workflow/admitted.json)为空。
+[论文索引](metadata/papers.json)将原文版次、Lean 声明和证明范围关联起来。复用结论前，请核对定理的前提与尚未覆盖的情形。
 
 ## 使用本库
 
 安装 [elan](https://github.com/leanprover/elan) 后，在仓库根目录执行命令。[工具链](lean-toolchain)固定为 Lean 4.35.0，唯一直接的 [Lake 依赖](lakefile.toml)是 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10)。无需下载其他领域仓。
 
-[根模块](QatlibQuantumOptics.lean)目前没有导入 Qatlib 模块。可参考[导入示例](verification/Import.lean)加载此包。
+一个九维对角高斯积分给出了反例，说明原文公式中直接取行列式平方根主值会出错。
 
 ```lean
-import QatlibQuantumOptics
+import QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
+
+#check QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_nine_refutes_printed_integral
+```
+
+[定理源码](QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean)
+
+只构建此模块时，先查看依赖，再获取所需缓存，最后运行 Lake。
+
+```sh
+python3 -B scripts/check.py plan --target QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
+python3 -B scripts/check.py cache --target QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
+lake build +QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
 ```
 
 ## 论文与勘误
@@ -31,9 +43,11 @@ import QatlibQuantumOptics
 
 合入前逐条评定主张（Claim）并给出整篇评价，目标是 A（完整覆盖）。B、C 需写明部分成果及其边界。D 表示尚未证明，不能算作证明交付。反例与修正定理单独记录。
 
+每篇[论文记录](metadata/papers)的 `errata` 字段保留核查结论，区分已确认、仅记录和核查无误。发现疑点时，请[提交问题](https://github.com/quantum-atlas-ai/QatlibQuantumOptics/issues/new)，注明原文版次、页码或公式编号，并附上依据。
+
 ### 获取原文
 
-使用 Python 3.11 或更高版本查看候选文献。当前尚无核定版次与摘要，下载命令不会取回文件。
+使用 Python 3.11 或更高版本查看[已核定版次](workflow/admitted.json)并下载原件。程序会核对文件的 SHA-256 摘要。
 
 ```sh
 python3 -m venv ../QatlibQuantumOptics-paper-tools
@@ -43,16 +57,29 @@ python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibQuantumOptics-papers
 ```
 
+## 版本与论文页
+
+[论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=QatlibQuantumOptics)按本仓最新的 [`vYYYY.M.N` 标签](https://github.com/quantum-atlas-ai/QatlibQuantumOptics/tags)索引论文、定理和勘误。序号 `N` 在各仓每月独立递增。复用时固定标签或提交，`main` 可能已有后续改动。
+
+论文专属定理位于 `QatlibQuantumOptics/Papers/<PaperId>/`。跨论文共享的数学接口按需放入 `Concepts/` 或 `Foundations/`。每篇论文的 [Metadata v4 记录](metadata/papers)关联原始主张、Lean 声明和勘误。维护流程见[本仓技能](.agents/skills/qatlib-paper-library/SKILL.md)。
+
 ## 验证
 
-[版本记录](workflow/baseline.json)将 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) 与 [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10) 配对。[Lake 清单](lake-manifest.json)锁定间接依赖。全部检查见[验证工作流](.github/workflows/verify.yml)。
+[版本记录](workflow/baseline.json)将 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) 与 [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10) 配对。[Lake 清单](lake-manifest.json)锁定间接依赖。
 
-以下命令核对包配置和文献数据。GitHub Actions 中可手动运行 Lean 检查，验证根模块与导入示例。
+`main` 按变更路径运行两条独立流程，也可手动触发。[Metadata 校验](.github/workflows/verify.yml)按固定版 schema 检查记录、索引和网页数据。只改 Metadata 无需编译。[Lean 验证](.github/workflows/lean.yml)编译定理库，再复用构建产物审计传递公理。允许的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。
+
+在含 `jsonschema>=4.18,<5` 的 Python 3.11 或更高版本环境中，将 `METADATA_CHECKOUT` 指向上述固定版 Metadata 仓的本地检出，按需运行对应的检查。
+
+```sh
+python3 -B scripts/check_metadata.py --reference "$METADATA_CHECKOUT"
+```
 
 ```sh
 python3 -B scripts/check.py lint
-python3 -B scripts/check_work_identities.py
-python3 -B scripts/export_metadata.py
+python3 -B scripts/check.py cache
+lake build
+python3 -B scripts/check.py audit
 ```
 
 [Qatlib](https://github.com/quantum-atlas-ai/qatlib) · [Metadata v4](metadata/manifest.json) · [可选计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)

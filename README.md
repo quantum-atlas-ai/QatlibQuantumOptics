@@ -11,16 +11,28 @@
 
 The library focuses on photonic states and the physical systems used to manipulate them. Topics include light–matter interfaces, models of quantum hardware and geometric phases.
 
-The [reading list](workflow/candidates.csv) is available for review. This library has not yet published paper-specific Lean results. The [source register](workflow/admitted.json) is empty.
+The [paper index](metadata/papers.json) links each record to its source edition, Lean declarations and proof coverage. Check the hypotheses and remaining gaps before reusing a result.
 
 ## Using this library
 
 Install [elan](https://github.com/leanprover/elan) and run the commands from the repository root. The [toolchain](lean-toolchain) selects Lean 4.35.0. [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) is the only direct [Lake dependency](lakefile.toml). You can build this library without cloning other domain repositories.
 
-The [root module](QatlibQuantumOptics.lean) currently imports no Qatlib modules. The [import example](verification/Import.lean) shows how to load the package.
+A nine-dimensional diagonal Gaussian provides a counterexample to the printed integral formula with the principal square root of the determinant.
 
 ```lean
-import QatlibQuantumOptics
+import QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
+
+#check QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_nine_refutes_printed_integral
+```
+
+[Theorem source](QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean)
+
+To build just this module, inspect its dependencies, fetch the required cache entries and then run Lake.
+
+```sh
+python3 -B scripts/check.py plan --target QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
+python3 -B scripts/check.py cache --target QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
+lake build +QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
 ```
 
 ## Papers and findings
@@ -31,9 +43,11 @@ We select original research with at least one theoretical claim that can be stat
 
 We grade each claim and the paper before integration. We aim for A (full coverage). B and C identify partial results and their limits. D marks an unproved target and cannot count as a delivered proof. A counterexample or a corrected theorem is a separate result.
 
+Each [paper record](metadata/papers) stores findings in `errata`. The record distinguishes confirmed defects, documented observations and cases where review found no defect. [Open an issue](https://github.com/quantum-atlas-ai/QatlibQuantumOptics/issues/new) with the source edition, page or equation, and supporting evidence.
+
 ### Source editions
 
-Use Python 3.11 or later to inspect the reading list. Until an edition and its digest have been verified, the download command retrieves no files.
+Use Python 3.11 or later to list [verified editions](workflow/admitted.json) and download the source papers. The downloader checks each file against its recorded SHA-256 digest.
 
 ```sh
 python3 -m venv ../QatlibQuantumOptics-paper-tools
@@ -43,16 +57,29 @@ python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibQuantumOptics-papers
 ```
 
+## Versions and paper browser
+
+The [paper browser](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?repo=QatlibQuantumOptics) indexes papers, theorems and findings from this repository’s latest [`vYYYY.M.N` tag](https://github.com/quantum-atlas-ai/QatlibQuantumOptics/tags). Each repository increments `N` independently within a UTC month. Pin a tag or commit for reuse. The `main` branch may contain newer work.
+
+Paper-specific theorems live under `QatlibQuantumOptics/Papers/<PaperId>/`. Shared interfaces belong in `Concepts/` or `Foundations/` as needed. Each [Metadata v4 paper record](metadata/papers) links the original claims, Lean declarations and findings. See the [maintenance guide](.agents/skills/qatlib-paper-library/SKILL.md).
+
 ## Verification
 
-The [version record](workflow/baseline.json) pairs [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) with [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10). The [Lake manifest](lake-manifest.json) fixes transitive dependencies. The [verification workflow](.github/workflows/verify.yml) lists all checks.
+The [version record](workflow/baseline.json) pairs [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) with [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10). The [Lake manifest](lake-manifest.json) fixes transitive dependencies.
 
-These checks validate the package and reference data. The optional Lean check in GitHub Actions verifies the root module and its import example.
+Two independent workflows run on relevant changes to `main` or on manual dispatch. [Metadata validation](.github/workflows/verify.yml) checks records against the pinned schemas and verifies indexes and browser data. Metadata-only changes require no compilation. [Lean verification](.github/workflows/lean.yml) builds the theorem library once and reuses its artifacts to audit transitive axioms. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+Use Python 3.11 or later with `jsonschema>=4.18,<5` and set `METADATA_CHECKOUT` to a local checkout of the Metadata version above. Run the checks you need.
+
+```sh
+python3 -B scripts/check_metadata.py --reference "$METADATA_CHECKOUT"
+```
 
 ```sh
 python3 -B scripts/check.py lint
-python3 -B scripts/check_work_identities.py
-python3 -B scripts/export_metadata.py
+python3 -B scripts/check.py cache
+lake build
+python3 -B scripts/check.py audit
 ```
 
 [Qatlib](https://github.com/quantum-atlas-ai/qatlib) · [Metadata v4](metadata/manifest.json) · [Optional certificates](https://github.com/quantum-atlas-ai/qatlib-certificates)

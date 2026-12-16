@@ -1,60 +1,95 @@
-"""Check the initial empty root and immutable package inputs without running Lake."""
+"""Check this library's module inventory and compiled axiom closure."""
+
 import argparse
-import hashlib
-import json
 from pathlib import Path
-import tomllib
+import re
+import subprocess
+import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = "QatlibQuantumOptics"
+IMPORT = re.compile(r"^(?:public )?import (?:all )?([\w.]+)\s*$", re.MULTILINE)
+DECLARATION = re.compile(r"^\s*(?:(?:private|public|noncomputable)\s+)*(?:axiom|unsafe)\b", re.MULTILINE)
+PROOF_PLACEHOLDER = re.compile(r"\b(?:sorry|admit)\b")
+LEVELS = {"Foundations": 0, "Concepts": 1, "Papers": 2}
+AUDIT = """
+open Lean in
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let allowed := [`propext, `Classical.choice, `Quot.sound]
+  let mut declarations := 0
+  let mut modules := 0
+  for modName in env.header.moduleNames, data in env.header.moduleData do
+    unless (`QatlibQuantumOptics).isPrefixOf modName do continue
+    modules := modules + 1
+    for decl in data.constNames do
+      declarations := declarations + 1
+      let axioms ← collectAxioms decl
+      for axiomName in axioms do
+        unless allowed.contains axiomName do
+          throwError m!"unexpected axiom '{axiomName}' in '{decl}'"
+  if declarations == 0 then
+    throwError "no project declarations audited"
+  IO.println s!"AXIOM_AUDIT_OK modules={modules} declarations={declarations}"
+"""
 
 
-def require(ok, what):
-    if not ok:
-        raise SystemExit(what)
+def inventory():
+    return sorted(".".join(path.with_suffix("").parts) for path in Path(ROOT).rglob("*.lean"))
 
 
-def load(path):
-    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+def lint(modules):
+    root_imports = IMPORT.findall(Path(ROOT + ".lean").read_text())
+    if root_imports != modules:
+        raise SystemExit("root imports must match the sorted module inventory")
+    for module in modules:
+        path = Path(*module.split(".")).with_suffix(".lean")
+        source = path.read_text()
+        level = module.split(".")[1]
+        if level not in LEVELS or not source.startswith("module\n"):
+            raise SystemExit(f"{path}: use a supported library layer and a module header")
+        without_comments = re.sub(r"/-.*?-/", "", source, flags=re.DOTALL)
+        if DECLARATION.search(without_comments) or PROOF_PLACEHOLDER.search(without_comments):
+            raise SystemExit(f"{path}: unsupported declaration or proof placeholder")
+        for dep in IMPORT.findall(source):
+            if dep in {"Mathlib", "Qatlib", ROOT}:
+                raise SystemExit(f"{path}: use a specific import for {dep}")
+            if dep.startswith(ROOT + ".") and (
+                dep not in modules or LEVELS[dep.split(".")[1]] > LEVELS[level]
+            ):
+                raise SystemExit(f"{path}: invalid library import {dep}")
+    print(f"LINT_OK modules={len(modules)}")
 
 
-def lint():
-    baseline = load("workflow/baseline.json")
-    cfg = tomllib.loads((ROOT / "lakefile.toml").read_text())
-    name = cfg["name"]
-    require(name == baseline["namespace"], "root name changed")
-    require((ROOT / "lean-toolchain").read_text().strip() == baseline["lean"], "toolchain drift")
-    require(cfg["leanOptions"] == {"autoImplicit": False, "warningAsError": True}, "Lean options")
-    require(cfg["lean_lib"] == [{"name": name, "requiresModuleSystem": True}], "unexpected library")
-    require(cfg["defaultTargets"] == [name], "unexpected default targets")
-    url = "https://github.com/quantum-atlas-ai/qatlib.git"
-    require(cfg["require"] == [{"name": "Qatlib", "git": url, "rev": baseline["qatlib"]}], "direct dependency")
-    pin = ROOT / "lake-manifest.json"
-    require(hashlib.sha256(pin.read_bytes()).hexdigest() == baseline["lake_manifest_sha256"], "lock drift")
-    manifest = load("lake-manifest.json")
-    require(manifest["name"] == name, "wrong lock owner")
-    packages = manifest["packages"]
-    require([p["name"] for p in packages if not p["inherited"]] == ["Qatlib"], "unexpected direct dependencies")
-    for p in packages:
-        if p["name"] == "Qatlib":
-            require(p["url"] == url and p["rev"] == baseline["qatlib"], "Qatlib lock drift")
-        else:
-            require(not p["name"].lower().startswith("qatlib") and
-                    not p["url"].rsplit("/", 1)[-1].lower().startswith("qatlib"), "peer dependency")
-    sources = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.lean")
-               if p.relative_to(ROOT).parts[0] not in {".git", ".lake", ".venv"}}
-    require(sources == {f"{name}.lean", "verification/Import.lean"},
-            "introduce the full paper and axiom gates before adding any result")
-    require((ROOT / f"{name}.lean").read_text().strip() == "module", "expected an empty root")
-    require((ROOT / "verification/Import.lean").read_text().strip() == f"module\n\nimport {name}",
-            "unexpected import check")
-    require(load("workflow/work-identities.json") == {"works": []}, "paper registration requires formal review")
-    print("Independent empty root verified", name)
+def audit(modules):
+    with tempfile.TemporaryDirectory(prefix="axiom-audit-", dir=".lake") as folder:
+        probe = Path(folder) / "Audit.lean"
+        imports = "".join(f"import all {module}\n" for module in [ROOT, *modules])
+        probe.write_text("module\n\nimport Lean\n" + imports + AUDIT)
+        subprocess.run(["lake", "-q", "--no-build", "lean", str(probe)], check=True)
+
+
+def main():
+    import json
+    from independent import check_lock, plan, restore
+
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument("check", choices=("lint", "plan", "cache", "audit"))
+    args.add_argument("--target", action="append", default=[], help="local library module")
+    options = args.parse_args()
+    if options.target and options.check not in ("plan", "cache"):
+        args.error("only plan and cache accept --target")
+    packages = check_lock(ROOT)
+    selection = plan(ROOT, options.target)
+    if options.check == "plan":
+        print(json.dumps(selection, indent=2))
+    elif options.check == "cache":
+        print("Cache roots", {k: len(v) for k, v in selection.items()}, flush=True)
+        restore(selection, packages)
+    elif options.check == "lint":
+        lint(inventory())
+    else:
+        audit(inventory())
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=["lint", "cache"])
-    args = p.parse_args()
-    lint()
-    if args.command == "cache":
-        print("No Qatlib modules imported. No cache request.")
+    main()
