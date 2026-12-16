@@ -1,1 +1,3 @@
 module
+
+public import QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
