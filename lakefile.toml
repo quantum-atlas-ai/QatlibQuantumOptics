@@ -1,0 +1,16 @@
+name = "QatlibQuantumOptics"
+defaultTargets = ["QatlibQuantumOptics"]
+platformIndependent = true
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "Qatlib"
+git = "https://github.com/quantum-atlas-ai/qatlib.git"
+rev = "5f72bfa81db6e7b64c60b39397577722c660e150"
+
+[[lean_lib]]
+name = "QatlibQuantumOptics"
+requiresModuleSystem = true

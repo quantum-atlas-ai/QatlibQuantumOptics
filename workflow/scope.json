@@ -1,0 +1,98 @@
+{
+  "namespace": "QatlibQuantumOptics",
+  "candidate_count": 1236,
+  "final_audit_batch": 157,
+  "groups": [
+    {
+      "id": "C31",
+      "name": "高斯态、高斯操作与协方差矩阵",
+      "count": 103,
+      "first_batch": 1,
+      "last_batch": 13
+    },
+    {
+      "id": "C34",
+      "name": "多光子干涉与光子不可分辨性",
+      "count": 103,
+      "first_batch": 14,
+      "last_batch": 26
+    },
+    {
+      "id": "D12",
+      "name": "量子存储和光物质接口",
+      "count": 103,
+      "first_batch": 27,
+      "last_batch": 39
+    },
+    {
+      "id": "C32",
+      "name": "压缩光与自旋压缩",
+      "count": 103,
+      "first_batch": 40,
+      "last_batch": 52
+    },
+    {
+      "id": "C33",
+      "name": "非高斯光、光子加减与猫态制备",
+      "count": 103,
+      "first_batch": 53,
+      "last_batch": 65
+    },
+    {
+      "id": "C35",
+      "name": "腔量子电动力学与光物质耦合",
+      "count": 103,
+      "first_batch": 66,
+      "last_batch": 78
+    },
+    {
+      "id": "C36",
+      "name": "超导电路量子电动力学",
+      "count": 103,
+      "first_batch": 79,
+      "last_batch": 91
+    },
+    {
+      "id": "C37",
+      "name": "囚禁离子门与内部运动态",
+      "count": 103,
+      "first_batch": 92,
+      "last_batch": 104
+    },
+    {
+      "id": "C38",
+      "name": "里德堡阻塞与中性原子阵列",
+      "count": 103,
+      "first_batch": 105,
+      "last_batch": 117
+    },
+    {
+      "id": "C39",
+      "name": "腔光力学与机械量子态",
+      "count": 103,
+      "first_batch": 118,
+      "last_batch": 130
+    },
+    {
+      "id": "C40",
+      "name": "单光子源、发射统计与反聚束",
+      "count": 103,
+      "first_batch": 131,
+      "last_batch": 143
+    },
+    {
+      "id": "D14",
+      "name": "几何相位、Berry 相位与 holonomy",
+      "count": 103,
+      "first_batch": 144,
+      "last_batch": 156
+    }
+  ],
+  "sha256": "d6265d6d73847eaeee8e604ac194880a08b329b42076de41edbb20d08b29bdc8",
+  "origin": {
+    "retrieved": "2026-12-01",
+    "source": "tracking-10000.csv",
+    "sha256": "ddbfc233346fe82935da6775695aec07377a7887bad9dc24d2e5b99a69eb8baf"
+  },
+  "assignment_date": "2026-12-16"
+}

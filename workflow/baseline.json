@@ -1,0 +1,16 @@
+{
+  "qatlib": "5f72bfa81db6e7b64c60b39397577722c660e150",
+  "lean": "leanprover/lean4:v4.35.0",
+  "reference_metadata": {
+    "repository": "quantum-atlas-ai/qatlib-metadata",
+    "tag": "v4.0.6",
+    "commit": "d8d189276c3e11fe328f5908eab90ef652e12d97"
+  },
+  "namespace": "QatlibQuantumOptics",
+  "template": {
+    "repository": "quantum-atlas-ai/QatlibQuantumInformation",
+    "commit": "aec0691856a1c85237d9ad94b28c4ff4a58f9db7",
+    "track": "information"
+  },
+  "lake_manifest_sha256": "4886c5389d82d3c1325269e570182e60d60516b6356acb5af8a620ab5dc71a6d"
+}
