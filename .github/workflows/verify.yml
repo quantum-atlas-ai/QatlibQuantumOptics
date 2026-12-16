@@ -1,8 +1,7 @@
 name: Verify domain bootstrap
 on:
   push:
-    branches: [main, 'work/**']
-  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       lean:
