@@ -1,3 +1,4 @@
 module
 
 public import QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch
+public import QatlibQuantumOptics.Papers.TwoModeCat14.MainResults.HardCoherenceMask
