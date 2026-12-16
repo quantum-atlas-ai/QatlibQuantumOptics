@@ -25,7 +25,14 @@ def main():
         require(not path.exists(), "a binding already exists")
     commit = opts.bind or load("metadata/manifest.json")["libraries"][0]["commit"]
     require(re.fullmatch("[a-f0-9]{40}", commit), "expected a full commit")
-    require(git("rev-list", "--parents", "-n", "1", commit) == commit, "expected the initial commit")
+    initial = "0cead34f6811924bcabe1b4fd74b77f1cfa5844a"
+    require(git("rev-list", "--parents", "-n", "1", initial) == initial, "invalid source origin")
+    if opts.bind:
+        require(commit == initial, "initial binding must name the source origin")
+    git("merge-base", "--is-ancestor", initial, commit)
+    for p in [name + ".lean", "verification/Import.lean", "lean-toolchain"]:
+        require(git("rev-parse", f"{initial}:{p}") == git("rev-parse", f"{commit}:{p}"),
+                f"bootstrap source changed: {p}")
     git("merge-base", "--is-ancestor", commit, "HEAD")
     for p in [name + ".lean", "verification/Import.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain"]:
         require(git("show", f"{commit}:{p}") == (ROOT / p).read_text().strip(), f"source changed: {p}")

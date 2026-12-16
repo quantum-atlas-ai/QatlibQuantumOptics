@@ -34,7 +34,7 @@ python -B scripts/fetch_papers.py --download .papers --batch 1
 
 ## 独立构建
 
-使用 Lean 4.35.0。唯一直接依赖是 [Qatlib v2026.12.9](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.9)。上游 Metadata v4.0.6 及模板版本见[基线](workflow/baseline.json)。其他领域仓无需安装。
+使用 Lean 4.35.0。唯一直接依赖是 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10)。上游 Metadata v2026.12.10 及模板版本见[基线](workflow/baseline.json)。其他领域仓无需安装。
 
 ```sh
 python3 -B scripts/check.py lint
