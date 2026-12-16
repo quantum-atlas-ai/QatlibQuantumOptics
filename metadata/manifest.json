@@ -4,13 +4,13 @@
     {
       "repository": "quantum-atlas-ai/QatlibQuantumOptics",
       "namespace": "QatlibQuantumOptics",
-      "commit": "0cead34f6811924bcabe1b4fd74b77f1cfa5844a",
+      "commit": "ba30d3c05005e76fa8d6ded6a691a14ba730adfe",
       "lean_toolchain": "leanprover/lean4:v4.35.0"
     },
     {
       "repository": "quantum-atlas-ai/qatlib",
       "namespace": "Qatlib",
-      "commit": "5f72bfa81db6e7b64c60b39397577722c660e150",
+      "commit": "45bde4085356ecb88785aa20a26862a49f091875",
       "lean_toolchain": "leanprover/lean4:v4.35.0"
     }
   ]

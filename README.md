@@ -34,7 +34,7 @@ python -B scripts/fetch_papers.py --download .papers --batch 1
 
 ## Independent build
 
-Use Lean 4.35.0. The only direct dependency is [Qatlib v2026.12.9](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.9). The [baseline](workflow/baseline.json) records Metadata v4.0.6 and the template revision. Other domain repositories are not required.
+Use Lean 4.35.0. The only direct dependency is [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10). The [baseline](workflow/baseline.json) records Metadata v2026.12.10 and the template revision. Other domain repositories are not required.
 
 ```sh
 python3 -B scripts/check.py lint
