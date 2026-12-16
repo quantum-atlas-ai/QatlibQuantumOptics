@@ -9,9 +9,9 @@
         {
           "library": "Qatlib",
           "repository": "quantum-atlas-ai/qatlib-metadata",
-          "ref": "v2026.12.10",
+          "ref": "v2026.12.11",
           "paper_path": "metadata/papers/GaussBargmann25.json",
-          "lean_commit": "45bde4085356ecb88785aa20a26862a49f091875",
+          "lean_commit": "4a3384dd3613871b84221339a872183e20db77c6",
           "rating_source": "paper_record"
         },
         {
