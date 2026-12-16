@@ -14,5 +14,26 @@
     "theorems": 22,
     "title": "Bargmann invariants of Gaussian states",
     "year": "2025"
+  },
+  "TwoModeCat14": {
+    "arxiv_id": "1410.8421",
+    "authors": [
+      "E. Oudot",
+      "P. Sekatski",
+      "F. Fröwis",
+      "N. Gisin",
+      "N. Sangouard"
+    ],
+    "cited_by": [],
+    "claims": 12,
+    "doi": "10.1364/josab.32.002190",
+    "file": "metadata/papers/TwoModeCat14.json",
+    "modules": [
+      "QatlibQuantumOptics.Papers.TwoModeCat14.MainResults.HardCoherenceMask"
+    ],
+    "supplemental_results": 0,
+    "theorems": 3,
+    "title": "Two-mode squeezed states as Schrödinger-cat-like states",
+    "year": "2014"
   }
 }

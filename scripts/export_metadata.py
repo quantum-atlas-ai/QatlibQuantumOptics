@@ -46,7 +46,7 @@ def main():
     from qatlib_metadata.common import atomic_write, read_json
     from qatlib_metadata.declarations import build_declaration_registry, load_verified_registry
     from qatlib_metadata.indexes import write_indexes
-    from qatlib_metadata.schema import validate_tree
+    from verify_transfer import validate_export, with_shared
     from qatlib_metadata.web_reader import generate
 
     SCHEMA_DIR.mkdir(parents=True, exist_ok=True)
@@ -72,9 +72,9 @@ def main():
     if set(verified["modules"]) != expected:
         raise SystemExit("The declaration inventory does not cover exactly the current source modules")
     if not args.registry_only:
-        registry = registry_file(out)
+        registry = with_shared(registry_file(out), reference)
         write_indexes(root, registry)
-        findings = validate_tree(root, registry=registry)
+        findings = validate_export(root, registry)
         if findings:
             raise SystemExit("\n".join(str(finding) for finding in findings))
         reader = generate(root)

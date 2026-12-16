@@ -23,6 +23,12 @@ def main():
         for row in read(Path("workflow/admitted.json"))["papers"]
     }
     paper_paths = {p.as_posix() for p in Path("metadata/papers").glob("*.json")}
+    # Historical transfers have their own checked identity and evidence map.
+    from verify_transfer import historical_papers
+    transferred = historical_papers()
+    if not transferred <= paper_paths:
+        raise SystemExit("Missing transferred Paper record")
+    paper_paths -= transferred
     if args.reference:
         import subprocess
         pin = subprocess.check_output(["git", "-C", args.reference, "rev-parse", "HEAD"], text=True).strip()

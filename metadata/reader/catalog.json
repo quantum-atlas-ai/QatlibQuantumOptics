@@ -1,1 +1,1 @@
-{"papers":[{"grades":{"asymptotic":"not_applicable","circuit":"not_applicable","math":"C","resource":"not_applicable"},"id":"GaussBargmann25"}],"schema_version":4}
+{"papers":[{"grades":{"asymptotic":"not_applicable","circuit":"not_applicable","math":"C","resource":"not_applicable"},"id":"GaussBargmann25"},{"grades":{"asymptotic":"not_applicable","circuit":"D","math":"D","resource":"D"},"id":"TwoModeCat14"}],"schema_version":4}
