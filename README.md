@@ -4,6 +4,8 @@
 
 Photonic states, light–matter interfaces, quantum hardware models and geometric phases. The [scope](workflow/scope.json) assigns 1,236 [candidate papers](workflow/candidates.csv) to this repository. None have been admitted or registered. The Lean root has no domain declarations. Batch 157 is the final audit.
 
+We formalize original research papers. Reviews, surveys, tutorials, lecture notes and textbooks help locate primary sources. They remain available for citation and do not count as new formalization targets.
+
 | Group | Topic | Candidates | Batches |
 |---|---|---:|---:|
 | C31 | Gaussian states, operations and covariance matrices | 103 | 1–13 |
