@@ -4,7 +4,7 @@
     {
       "repository": "quantum-atlas-ai/QatlibQuantumOptics",
       "namespace": "QatlibQuantumOptics",
-      "commit": "ba30d3c05005e76fa8d6ded6a691a14ba730adfe",
+      "commit": "d7bef4af8a7821a661812609d2ca938ad1f23bb7",
       "lean_toolchain": "leanprover/lean4:v4.35.0"
     },
     {

@@ -1,61 +1,85 @@
-"""Bind the initial Lean tree without publishing paper or declaration inventories."""
+"""Export the domain inventory through the pinned qatlib-metadata tools."""
+
 import argparse
 import json
-import re
-import subprocess
 from pathlib import Path
+import subprocess
+import sys
 
-from check import ROOT, lint, load, require
+NAMESPACE = "QatlibQuantumOptics"
+SCHEMA_DIR = Path("metadata/schemas/v4")
 
 
-def git(*args):
-    return subprocess.check_output(["git", "--no-optional-locks", *args], cwd=ROOT, text=True).strip()
+
+def adapt_schema(value):
+    if isinstance(value, list):
+        return [adapt_schema(child) for child in value]
+    if not isinstance(value, dict):
+        return value
+    result = {key: adapt_schema(child) for key, child in value.items()}
+    if result.get("enum") in (["Qatlib", "QatlibDev"], ["QatlibDev", "Qatlib"]):
+        result["enum"] = [*result["enum"], NAMESPACE]
+    if isinstance(result.get("pattern"), str):
+        for original in ("(Qatlib|QatlibDev)", "(QatlibDev|Qatlib)"):
+            result["pattern"] = result["pattern"].replace(original, original[:-1] + "|" + NAMESPACE + ")")
+    return result
 
 
 def main():
-    args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("--bind", help="Initial source commit. Only used once before publication.")
-    args.add_argument("--reference", type=Path, help="Pinned checkout of qatlib-metadata")
-    opts = args.parse_args()
-    lint()
-    info = load("workflow/baseline.json")
-    name = info["namespace"]
-    path = ROOT / "metadata/manifest.json"
-    if opts.bind:
-        require(not path.exists(), "a binding already exists")
-    commit = opts.bind or load("metadata/manifest.json")["libraries"][0]["commit"]
-    require(re.fullmatch("[a-f0-9]{40}", commit), "expected a full commit")
-    initial = "0cead34f6811924bcabe1b4fd74b77f1cfa5844a"
-    require(git("rev-list", "--parents", "-n", "1", initial) == initial, "invalid source origin")
-    if opts.bind:
-        require(commit == initial, "initial binding must name the source origin")
-    git("merge-base", "--is-ancestor", initial, commit)
-    for p in [name + ".lean", "verification/Import.lean", "lean-toolchain"]:
-        require(git("rev-parse", f"{initial}:{p}") == git("rev-parse", f"{commit}:{p}"),
-                f"bootstrap source changed: {p}")
-    git("merge-base", "--is-ancestor", commit, "HEAD")
-    for p in [name + ".lean", "verification/Import.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain"]:
-        require(git("show", f"{commit}:{p}") == (ROOT / p).read_text().strip(), f"source changed: {p}")
-    expected = {"schema_version": 4, "libraries": [
-        {"repository": f"quantum-atlas-ai/{name}", "namespace": name,
-         "commit": commit, "lean_toolchain": info["lean"]},
-        {"repository": "quantum-atlas-ai/qatlib", "namespace": "Qatlib",
-         "commit": info["qatlib"], "lean_toolchain": info["lean"]},
-    ]}
-    if opts.reference:
-        ref = opts.reference.resolve()
-        actual = subprocess.check_output(["git", "-C", str(ref), "rev-parse", "HEAD"], text=True).strip()
-        require(actual == info["reference_metadata"]["commit"], "wrong Metadata checkout")
-        upstream = json.loads((ref / "metadata/manifest.json").read_text())
-        require(upstream["schema_version"] == 4 and expected["libraries"][1] in upstream["libraries"],
-                "the pinned Metadata release is not paired with this Qatlib")
-    if opts.bind:
-        path.parent.mkdir(exist_ok=True)
-        path.write_text(json.dumps(expected, indent=2) + "\n")
-    require(load("metadata/manifest.json") == expected, "source binding drift")
-    require({f.relative_to(ROOT).as_posix() for f in path.parent.rglob("*") if f.is_file()}
-            == {"metadata/manifest.json"}, "unexpected inventory in the intake phase")
-    print("Source binding verified", commit, "paper inventory absent")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reference", required=True, type=Path)
+    parser.add_argument("--artifacts", type=Path, default=Path(".lake/build/lib/lean"))
+    parser.add_argument("--lean-path", action="append", type=Path, default=[])
+    parser.add_argument("--registry-only", action="store_true")
+    parser.add_argument("--reuse-registry", action="store_true", help="Check the exact export for this checkout instead of running the exporter")
+    args = parser.parse_args()
+
+    root = Path.cwd()
+    reference = args.reference.resolve()
+    pin = json.loads(Path("workflow/baseline.json").read_text())["reference_metadata"]["commit"]
+    pin_from_git = subprocess.check_output(["git", "-C", reference, "rev-parse", "HEAD"], text=True).strip()
+    if pin_from_git != pin:
+        raise SystemExit(f"Metadata tools {pin_from_git} do not match the pinned revision {pin}")
+
+    sys.path.insert(0, str(reference / "python"))
+    from qatlib_metadata.cli import registry_file
+    from qatlib_metadata.common import atomic_write, read_json
+    from qatlib_metadata.declarations import build_declaration_registry, load_verified_registry
+    from qatlib_metadata.indexes import write_indexes
+    from qatlib_metadata.schema import validate_tree
+    from qatlib_metadata.web_reader import generate
+
+    SCHEMA_DIR.mkdir(parents=True, exist_ok=True)
+    for path in sorted((reference / SCHEMA_DIR).glob("*.schema.json")):
+        atomic_write(SCHEMA_DIR / path.name, adapt_schema(read_json(path)))
+
+    code_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    out = Path(".lake/metadata/declarations.jsonl")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    dependencies = sorted(Path(".lake/packages").glob("*/.lake/build/lib/lean"))
+    if not args.reuse_registry:
+        build_declaration_registry(
+            root,
+            args.artifacts,
+            sorted(Path(NAMESPACE).rglob("*.lean")),
+            namespace=NAMESPACE,
+            commit=code_commit,
+            out=out,
+            extra_lean_paths=[*dependencies, *args.lean_path],
+        )
+    verified = load_verified_registry(out, root)
+    expected = {".".join(p.with_suffix("").parts) for p in Path(NAMESPACE).rglob("*.lean")}
+    if set(verified["modules"]) != expected:
+        raise SystemExit("The declaration inventory does not cover exactly the current source modules")
+    if not args.registry_only:
+        registry = registry_file(out)
+        write_indexes(root, registry)
+        findings = validate_tree(root, registry=registry)
+        if findings:
+            raise SystemExit("\n".join(str(finding) for finding in findings))
+        reader = generate(root)
+        print("DOMAIN_METADATA_V4_OK")
+        print(f'DOMAIN_METADATA_READER_OK files={reader["files"]} bytes={reader["bytes"]}')
 
 
 if __name__ == "__main__":

@@ -1,0 +1,354 @@
+{
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonal_nine_principal_root": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The positive square root of the determinant in nine dimensions is four times the line root.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem diagonal_nine_principal_root : QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot\n    (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonalQuadratic 9).det =\n  4 *\n    QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot\n      QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianCoefficient",
+    "statement_sha256": "4067be8b0ff195ec2c4ad261b568268e799046fb7ebb37d90542aeb7263f22b8"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonal_quadratic_det": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The determinant of the diagonal quadratic matrix is the product of its coefficients.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem diagonal_quadratic_det : ∀ (n : ℕ),\n  (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonalQuadratic n).det =\n    QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianCoefficient ^ n",
+    "statement_sha256": "720db0c43362ac8ba614afca7ebcaa4883574ae6b5308a4eb93bc1966f6ba14a"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonal_quadratic_real_part": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The real part of the diagonal quadratic matrix is the identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem diagonal_quadratic_real_part : ∀ (n : ℕ), (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonalQuadratic n).map Complex.re = 1",
+    "statement_sha256": "451b8034ae82d2f867c781cfe755430e1bf875b593f42e85e389b390534e85cd"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonal_quadratic_symmetric": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The diagonal quadratic matrix is symmetric.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem diagonal_quadratic_symmetric : ∀ (n : ℕ),\n  (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonalQuadratic n).transpose =\n    QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonalQuadratic n",
+    "statement_sha256": "bd61df2e88cdf68b77ee1b0ae39ed2cb034a4a6b59ee35943e1e69d785d9a5c4"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq17_disagrees_with_tensor_product": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The two printed expressions are incompatible with tensor multiplicativity of the trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem eq17_disagrees_with_tensor_product : QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.printedTwelveModeTrace ≠\n  QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.printedOneModeTrace ^ 12",
+    "statement_sha256": "97fa5dec980100cf2844e923039a3dbe10a6eb5aa79eb467fa99e534531e8c84"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18_det_quadrants": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The exact one-mode determinant is in the first quadrant and its sixth power in the third.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem eq18_det_quadrants : 0 < QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18OneMode.det.re ∧\n  0 < QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18OneMode.det.im ∧\n    (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18OneMode.det ^ 6).re < 0 ∧\n      (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18OneMode.det ^ 6).im < 0",
+    "statement_sha256": "a802a90c4b9fcefa6f0b87771e7936a9faeb27c298a26463f3fa5efa64506fe0"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18_one_mode_det": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The determinant for the three specified positive, determinant-one covariances.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem eq18_one_mode_det : QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18OneMode.det = (14641 + 9801 * Complex.I) / 100",
+    "statement_sha256": "e7cdc901e507e51504a4f20dceb045faebfb7c5669117bac6748183a1ee5dbf6"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18_replica_root_sign": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The scalar root after replication is the opposite of the twelfth power of the line root.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem eq18_replica_root_sign : QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot\n    QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18TwelveModes.det =\n  -QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot\n        QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18OneMode.det ^\n      12",
+    "statement_sha256": "5a31beb2f1ff3b61012f5a42a5a7bf5bc6596fb613adde0b92453f6ed574429c"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18_twelve_modes_det": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The printed determinant after mode replication is the twelfth power of the one-mode determinant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem eq18_twelve_modes_det : QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18TwelveModes.det =\n  QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18OneMode.det ^ 12",
+    "statement_sha256": "7272ce95c56a3346e1556e76f1c34eacda759329d508cc6b46544d172d57d90d"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_coefficient_pow_four": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The fourth power of q is the negative real number minus four.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_coefficient_pow_four : QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianCoefficient ^ 4 = -4",
+    "statement_sha256": "a99f10072ee54373722f70762db5f70900f3dfe42030fb78518992f018bec562"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_coefficient_pow_nine": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The ninth power of q is sixteen times q and is again in the first quadrant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_coefficient_pow_nine : QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianCoefficient ^ 9 =\n  16 * QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianCoefficient",
+    "statement_sha256": "77e7b264daa14fd32adceba35073eba40b0b7623c2e2754e7a49eee246232fe6"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_diagonal_from_matrix": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The coordinate formula is the quadratic form of the diagonal matrix used by the source.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_diagonal_from_matrix : ∀ (n : ℕ) (x : Fin n → ℝ),\n  QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianDiagonal n x =\n    Complex.exp\n      (-(1 / 2) *\n        (fun i => ↑(x i)) ⬝ᵥ\n          (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonalQuadratic n).mulVec fun i => ↑(x i))",
+    "statement_sha256": "598bcf020b9cae6b046904f48c6177ebed3f2faeb9166722146f0e7a0fa04cf5"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_diagonal_integrable": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "Every finite diagonal witness is absolutely integrable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_diagonal_integrable : ∀ (n : ℕ),\n  MeasureTheory.Integrable (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianDiagonal n)\n    MeasureTheory.volume",
+    "statement_sha256": "d37aefb2884fe386372a699a276c86c6929e702adcf364fe0b5a285be1328c9b"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_diagonal_integral": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "Fubini identifies the actual Lebesgue mass with a power of the one-dimensional mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_diagonal_integral : ∀ (n : ℕ),\n  ∫ (x : Fin n → ℝ), QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianDiagonal n x =\n    (∫ (x : ℝ), QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianLine x) ^ n",
+    "statement_sha256": "7f5c8620b8cca2874bb0a01967d2f664d20cc81b352b3d96126fdfc1e0cc8cda"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_diagonal_product": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "Each independent Gaussian coordinate contributes one common factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_diagonal_product : ∀ (n : ℕ) (x : Fin n → ℝ),\n  QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianDiagonal n x =\n    ∏ i, QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianLine (x i)",
+    "statement_sha256": "1d5e687ad79c00ab1b75a272bf654ea54b46af607aa282a1459ce658a68a7b2c"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_line_integrable": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The one-dimensional source witness is absolutely integrable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_line_integrable : MeasureTheory.Integrable QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianLine MeasureTheory.volume",
+    "statement_sha256": "0a9de95b2627eb81de9d90a9de0baa5e92ced412c079c2cbf54d0b20e026199f"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_line_integral": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The line integral equals the correctly selected scalar root expression.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_line_integral : ∫ (x : ℝ), QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianLine x =\n  QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianScale /\n    QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot\n      QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianCoefficient",
+    "statement_sha256": "7e9a92912a09607ad09f8bb580dfab55ee31a27412067d4e1e84274d7b0dd4b6"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_line_root_nine": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The ninth power of the common line root has the opposite sign.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_line_root_nine : QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot\n      QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianCoefficient ^\n    9 =\n  -(4 *\n      QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot\n        QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianCoefficient)",
+    "statement_sha256": "12a25b67891fbd4e3b226151c9161d0ec418e462f5952111c667d57cc31b1db6"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_nine_refutes_printed_integral": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The printed principal-determinant formula fails for the admissible diagonal example.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_nine_refutes_printed_integral : ∫ (x : Fin 9 → ℝ), QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianDiagonal 9 x ≠\n  QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.printedGaussianMass 9",
+    "statement_sha256": "b1bb88514f2e9cab161e468309b32258cee15ebbefac727f13ba728ab577d449"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_nine_signed_integral": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The diagonal nine-dimensional Gaussian integral is the negative of the printed value.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem gaussian_nine_signed_integral : ∫ (x : Fin 9 → ℝ), QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussianDiagonal 9 x =\n  -QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.printedGaussianMass 9",
+    "statement_sha256": "2f0ebc4edf0c24910adc480ee1591d9e307e8082c16499e926a269b3dc209d71"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principal_root_re_pos": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The scalar principal root of a right-half-plane argument has positive real part.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem principal_root_re_pos : ∀ {z : ℂ}, 0 < z.re → 0 < (QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot z).re",
+    "statement_sha256": "1897163b9261e487e2f065125facc8cc8cd69aef071bfce6398f9e68c08f1bb0"
+  },
+  "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principal_root_sq": {
+    "file": "QatlibQuantumOptics/Papers/GaussBargmann25/MainResults/DeterminantBranch.lean",
+    "module": "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch",
+    "note": "The scalar principal square root squares to its argument.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GaussBargmann25"
+      }
+    ],
+    "statement": "theorem principal_root_sq : ∀ (z : ℂ), QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principalRoot z ^ 2 = z",
+    "statement_sha256": "e4cbc6ed6da532345ab41c536fc3f67ec2003aa8673b535387bbc8481052f11b"
+  }
+}

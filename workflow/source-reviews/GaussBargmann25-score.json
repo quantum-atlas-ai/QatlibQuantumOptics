@@ -1,0 +1,130 @@
+{
+  "paper_id": "GaussBargmann25",
+  "source_sha256": "387e3c6f5f7b05bd065a39dadf48dce9dac3bfbe9465d98ecd1dac72633ecdae",
+  "library_commit": "d7bef4af8a7821a661812609d2ca938ad1f23bb7",
+  "dimensions": {
+    "asymptotic": {
+      "reason": "The source states exact closed-form values and exact static set characterizations (En, Fn, Bn and the inequalities of Eqs. (45) and (51)); it contains no asymptotic expansion, scaling law, or large-parameter limit theorem. Parameter ranges such as |α|, |ζ| ∈ [0, ∞) are scanned exactly rather than analyzed asymptotically.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The paper is an analytic treatment of Gaussian-state traces; it constructs no quantum circuit, gate decomposition, or measurement protocol. Experimental measurement methods appear only as citations in the introduction and are not results of this work.",
+      "claims": {}
+    },
+    "math": {
+      "boundary": "The integral factors in every dimension for the centered scalar diagonal family Q = (1+i)I. In dimension nine the mass has the opposite sign from the printed principal-root value. The explicit Eq. (18) determinants give incompatible printed traces under twelvefold replication. These results isolate the branch obstruction. A corrected displaced Gaussian trace formula, its equal-state comparison and the region inclusions remain open.",
+      "target": "Evaluate the Gaussian Bargmann invariant for arbitrary means and covariances (Theorem 1 and Appendix A, subject to the determinant-branch correction), prove the equal-state formulas and their equivalence (Corollary 1 and Appendix B), and establish the one-mode realizations and inclusions for the regions in Section IV.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.eq18_det_quadrants": {
+              "coverage": "restricted",
+              "note": "Eq. (18). The determinant quadrant computation is a subproblem of evaluating the trace."
+            },
+            "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.principal_root_sq": {
+              "coverage": "restricted",
+              "note": "Eq. (18). The determinant quadrant computation is a subproblem of evaluating the trace."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_diagonal_product": {
+              "coverage": "restricted",
+              "note": "Appendix A. Diagonal integrand decomposition and the scalar integral input, without assuming a multiplicative principal square root."
+            },
+            "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.diagonal_quadratic_det": {
+              "coverage": "restricted",
+              "note": "Appendix A. Diagonal integrand decomposition and the scalar integral input, without assuming a multiplicative principal square root."
+            },
+            "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.gaussian_line_integrable": {
+              "coverage": "restricted",
+              "note": "Appendix A. Diagonal integrand decomposition and the scalar integral input, without assuming a multiplicative principal square root."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c008": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "resource": {
+      "reason": "No gate counts, sample or query complexity, entanglement, or thermodynamic resource accounting is derived. The thermal (Williamson) decomposition is used as an algebraic device for evaluating tr(ρn), not as a resource statement.",
+      "claims": {}
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "PDF p. 3 Theorem 1, Eqs. (17)–(19), Appendix A pp. 7–10": [
+        "c002"
+      ],
+      "PDF p. 7 Appendix A Lemma 1": [
+        "c003"
+      ],
+      "PDF pp. 3–4 Eqs. (20)–(26), Corollary 1 and Appendix B pp. 10–12": [
+        "c004"
+      ],
+      "PDF pp. 4–6 §IV.1 Eqs. (27)–(45), Appendix C p. 12 and Appendix E.a p. 13": [
+        "c005"
+      ],
+      "PDF pp. 6–7 §IV.2 Eqs. (46)–(52), Appendix D p. 13 and Appendix E.b pp. 13–14": [
+        "c006"
+      ],
+      "arXiv:2508.07155v1 (HTML rendering), §I and §II.2, Eqs. (9)-(16), pp. 1-3": [
+        "c008"
+      ]
+    },
+    "checks": {
+      "c002": {
+        "test": "The single-mode determinant and its twelfth power have incompatible principal-root products.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "For Q=(1+i)I₉ the real part is positive. The integral has the opposite sign from the printed scalar-root value.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Neither the diagonal witness nor mode replication proves the equal-input thermal trace formula.",
+        "errata": []
+      },
+      "c005": {
+        "test": "A zero-displacement test does not establish the displaced coherent-state region.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Replication of one covariance triple cannot decide the full distinct-squeezing region.",
+        "errata": []
+      },
+      "c008": {
+        "test": "The diagonal integral calculation alone gives no padding argument for all Gaussian states.",
+        "errata": []
+      }
+    }
+  }
+}

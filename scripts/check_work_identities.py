@@ -1,40 +1,106 @@
-"""Check the review queue and prevent premature paper registration."""
-import csv
-import hashlib
-import re
-from check import ROOT, load, require
+"""Check that work identities match all domain Paper records and central Qatlib records."""
+
+import argparse
+from fetch_papers import validate_roster
+import json
+from pathlib import Path
 
 
-def candidates():
-    info = load("workflow/scope.json")
-    path = ROOT / "workflow/candidates.csv"
-    require(hashlib.sha256(path.read_bytes()).hexdigest() == info["sha256"], "candidate checksum")
-    with path.open(encoding="utf-8", newline="") as src:
-        records = list(csv.DictReader(src))
-    require(len(records) == info["candidate_count"], "incorrect candidate count")
-    require(info["namespace"] == load("workflow/baseline.json")["namespace"], "scope identity")
-    for key in ("arxiv", "qatlas_id"):
-        require(len({r[key] for r in records if r[key]}) == len(records), "duplicate or empty " + key)
-    dois = [r["doi"].strip().casefold() for r in records if r["doi"]]
-    require(len(dois) == len(set(dois)), "duplicate DOI requires review")
-    require(not load("workflow/work-identities.json")["works"], "the initial queue must be unregistered")
-    require(load("workflow/admitted.json") == {"papers": []}, "review and bind each admitted paper first")
-    batch = 0
-    index = 0
-    for group in info["groups"]:
-        for ordinal in range(1, group["count"] + 1):
-            if (ordinal - 1) % 8 == 0:
-                batch += 1
-            item = records[index]
-            require((item["field"], int(item["ordinal"]), int(item["batch"])) ==
-                    (group["id"], ordinal, batch), "batch ordering changed")
-            require(re.fullmatch(r"qa_[0-9a-z]+", item["qatlas_id"]), "unrecognized work identity")
-            require(item["url"] == "https://arxiv.org/abs/" + item["arxiv"], "source link")
-            require(item["status"] == "pending_review" and item["title"].strip(), "intake status")
-            index += 1
-    require(index == len(records) and batch + 1 == info["final_audit_batch"], "missing or extra entries")
-    return records
+def read(path):
+    return json.loads(path.read_text())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reference", type=Path)
+    args = parser.parse_args()
+    baseline = read(Path("workflow/baseline.json"))
+    manifest = read(Path("metadata/manifest.json"))
+    domain = manifest["libraries"][0]
+    works = read(Path("workflow/work-identities.json"))["works"]
+    roster = {
+        row["paper_id"]: row
+        for row in read(Path("workflow/admitted.json"))["papers"]
+    }
+    paper_paths = {p.as_posix() for p in Path("metadata/papers").glob("*.json")}
+    if args.reference:
+        import subprocess
+        pin = subprocess.check_output(["git", "-C", args.reference, "rev-parse", "HEAD"], text=True).strip()
+        if pin != baseline["reference_metadata"]["commit"]:
+            raise SystemExit("Unexpected Metadata commit")
+        central_index = read(args.reference / "metadata/papers.json")
+    else:
+        central_index = None
+    if set(roster) != {Path(p).stem for p in paper_paths}:
+        raise SystemExit("The admitted papers and the Metadata records disagree")
+    validate_roster()
+    seen = set()
+    seen_paths = set()
+    implementation_count = 0
+    for work in works:
+        implementations = work["implementations"]
+        implementation_count += len(implementations)
+        local = implementations[-1]
+        path = local["paper_path"]
+        if (
+            not 1 <= len(implementations) <= 2
+            or path not in paper_paths
+            or path in seen_paths
+            or local["library"] != domain["namespace"]
+        ):
+            raise SystemExit(f'Invalid domain implementation for {work["id"]}')
+        b = read(Path(path))
+        allowed = {domain["commit"], *manifest.get("coverage_review_bases", [])}
+        if local["lean_commit"] != b["coverage_review"]["library_commit"] or local["lean_commit"] not in allowed:
+            raise SystemExit(f'Invalid review revision for {work["id"]}')
+        matching = [
+            row
+            for row in (central_index or {}).values()
+            if row.get("arxiv_id") == b["arxiv_id"]
+            or (b.get("doi") and row.get("doi", "").casefold() == b["doi"].casefold())
+        ]
+        if central_index is not None and len(matching) != len(implementations) - 1:
+            raise SystemExit(f'Central implementation count differs for {work["id"]}')
+        if matching:
+            central = implementations[0]
+            if (
+                central["paper_path"] != matching[0]["file"]
+                or central["repository"] != baseline["reference_metadata"]["repository"]
+                or central["ref"] != baseline["reference_metadata"]["tag"]
+                or central["library"] != "Qatlib"
+            ):
+                raise SystemExit(f'Invalid central implementation for {work["id"]}')
+            a = read(args.reference / central["paper_path"])
+            if (
+                any(a.get(key) != b.get(key) for key in ("arxiv_id", "doi", "authors", "title"))
+                or a["source"]["sha256"] != b["source"]["sha256"]
+            ):
+                raise SystemExit(f"Paper identity or fixed source differs across implementations: {path}")
+        identity = "arxiv:" + b["arxiv_id"]
+        aliases = ["doi:" + b["doi"].casefold()] if b.get("doi") else []
+        edition = b["arxiv_id"] + b["source"]["version"]
+        source = roster.get(b["id"])
+        if source is None or (
+            source["arxiv_id"], source["title"], source["source_version"],
+            source["source_url"], source["source_pdf_sha256"],
+        ) != (
+            b["arxiv_id"], b["title"], edition, b["source"]["url"], b["source"]["sha256"],
+        ):
+            raise SystemExit(f"Paper record does not match its source roster entry: {path}")
+        if (
+            work["id"] != identity
+            or work["aliases"] != aliases
+            or work["source_version"] != edition
+            or work["source_sha256"] != b["source"]["sha256"]
+            or set([identity, *aliases]) & seen
+        ):
+            raise SystemExit(f"Work identity, source version or DOI mismatch: {path}")
+        seen.update([identity, *aliases])
+        seen_paths.add(path)
+    if seen_paths != paper_paths:
+        raise SystemExit("Work registry does not cover all domain papers")
+    print(f"DOMAIN_WORK_IDENTITIES_OK works={len(works)} implementations={implementation_count}")
 
 
 if __name__ == "__main__":
-    print("Candidates", len(candidates()), "admitted 0, registered 0")
+    main()

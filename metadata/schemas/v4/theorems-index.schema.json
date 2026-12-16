@@ -1,0 +1,131 @@
+{
+  "$id": "https://qatlas.example/schemas/v4/theorems-index.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {
+    "additionalProperties": false,
+    "properties": {
+      "file": {
+        "pattern": "^(Qatlib|QatlibDev|QatlibQuantumOptics)/[^\\s]+\\.lean$",
+        "type": "string"
+      },
+      "math_paths": {
+        "items": {
+          "description": "Area, topic, object and operation or property.",
+          "pattern": "^[A-Z][A-Za-z0-9_]*(\\.[A-Z][A-Za-z0-9_]*){3}$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "module": {
+        "pattern": "^(Qatlib|QatlibDev|QatlibQuantumOptics)\\.[A-Za-z0-9_.]+$",
+        "type": "string"
+      },
+      "next_module": {
+        "description": "Proposed import after relocation. Use module for the pinned release.",
+        "pattern": "^(Qatlib|QatlibDev|QatlibQuantumOptics)\\.(Concepts|Foundations)(\\.[A-Z][A-Za-z0-9_]*){3,}$",
+        "type": "string"
+      },
+      "note": {
+        "description": "Declaration docstring, digest-pinned curated Note when the docstring is absent, or explicitly labeled exact formal fallback.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "note_source": {
+        "enum": [
+          "docstring",
+          "formal_statement",
+          "curated_note"
+        ]
+      },
+      "object_path": {
+        "description": "Mathematical object of the enclosing source module.",
+        "pattern": "^[A-Z][A-Za-z0-9_]*(\\.[A-Z][A-Za-z0-9_]*){2}$",
+        "type": "string"
+      },
+      "paper_links": {
+        "items": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "else": {
+                "not": {
+                  "required": [
+                    "supplemental"
+                  ]
+                }
+              },
+              "if": {
+                "properties": {
+                  "claims": {
+                    "maxItems": 0,
+                    "type": "array"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "supplemental"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "claims": {
+              "items": {
+                "pattern": "^c[0-9]{3,5}$",
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "paper_id": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,14}$",
+              "type": "string"
+            },
+            "supplemental": {
+              "pattern": "^s[0-9]{3,5}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "paper_id",
+            "claims"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "statement": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "statement_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "unit_id": {
+        "description": "Logical owner of this shared declaration.",
+        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,14}$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "module",
+      "file",
+      "statement",
+      "statement_sha256",
+      "paper_links",
+      "note",
+      "note_source"
+    ],
+    "type": "object"
+  },
+  "propertyNames": {
+    "pattern": "^[^\\s]+$",
+    "type": "string"
+  },
+  "title": "Derived public theorem index, keyed by FQN",
+  "type": "object"
+}

@@ -2,3 +2,7 @@ QatlibQuantumOptics
 
 The Lake package structure follows quantum-atlas-ai/QatlibQuantumInformation
 at commit aec0691856a1c85237d9ad94b28c4ff4a58f9db7 under Apache License 2.0.
+
+The Lean development of GaussBargmann25 and its associated records were adapted from
+quantum-atlas-ai/qatlib and quantum-atlas-ai/qatlib-metadata v2026.12.10.
+Copyright (c) 2026 Qatlib Contributors. Distributed under Apache License 2.0.

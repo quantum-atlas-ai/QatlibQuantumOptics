@@ -1,0 +1,18 @@
+{
+  "GaussBargmann25": {
+    "arxiv_id": "2508.07155",
+    "authors": [
+      "Jianwei Xu"
+    ],
+    "cited_by": [],
+    "claims": 6,
+    "file": "metadata/papers/GaussBargmann25.json",
+    "modules": [
+      "QatlibQuantumOptics.Papers.GaussBargmann25.MainResults.DeterminantBranch"
+    ],
+    "supplemental_results": 0,
+    "theorems": 22,
+    "title": "Bargmann invariants of Gaussian states",
+    "year": "2025"
+  }
+}

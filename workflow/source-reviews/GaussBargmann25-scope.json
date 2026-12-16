@@ -1,0 +1,68 @@
+{
+  "paper_id": "GaussBargmann25",
+  "library_commit": "d7bef4af8a7821a661812609d2ca938ad1f23bb7",
+  "source_sha256": "387e3c6f5f7b05bd065a39dadf48dce9dac3bfbe9465d98ecd1dac72633ecdae",
+  "delivery": "individual results and findings",
+  "accepted_claim_scopes": [
+    "c002",
+    "c003"
+  ],
+  "findings": [
+    "e001"
+  ],
+  "open_claims": [
+    "c004",
+    "c005",
+    "c006",
+    "c008"
+  ],
+  "claims": {
+    "c002": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c004": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": []
+    },
+    "c006": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": []
+    },
+    "c008": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": []
+    }
+  },
+  "full_paper_coverage": false
+}

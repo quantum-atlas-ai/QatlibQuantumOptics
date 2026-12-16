@@ -1,3 +1,18 @@
 {
-  "papers": []
+  "papers": [
+    {
+      "paper_id": "GaussBargmann25",
+      "arxiv_id": "2508.07155",
+      "source_version": "2508.07155v1",
+      "source_url": "https://arxiv.org/pdf/2508.07155v1",
+      "source_pdf_sha256": "387e3c6f5f7b05bd065a39dadf48dce9dac3bfbe9465d98ecd1dac72633ecdae",
+      "title": "Bargmann invariants of Gaussian states",
+      "batch": 6,
+      "field": "C31",
+      "field_ordinal": 46,
+      "qatlas_id": "qa_01m0qvjswf1czvshgpszqhcsma",
+      "locator": "PDF p. 3 Theorem 1, Eqs. (17)–(19), Appendix A pp. 7–10 / PDF p. 7 Appendix A Lemma 1",
+      "target": "The integral factors in every dimension for the centered scalar diagonal family Q = (1+i)I. In dimension nine the mass has the opposite sign from the printed principal-root value. The explicit Eq. (18) determinants give incompatible printed traces under twelvefold replication. These results isolate the branch obstruction. A corrected displaced Gaussian trace formula, its equal-state comparison and the region inclusions remain open."
+    }
+  ]
 }

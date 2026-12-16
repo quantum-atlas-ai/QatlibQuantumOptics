@@ -1,3 +1,26 @@
 {
-  "works": []
+  "works": [
+    {
+      "id": "arxiv:2508.07155",
+      "aliases": [],
+      "source_version": "2508.07155v1",
+      "source_sha256": "387e3c6f5f7b05bd065a39dadf48dce9dac3bfbe9465d98ecd1dac72633ecdae",
+      "implementations": [
+        {
+          "library": "Qatlib",
+          "repository": "quantum-atlas-ai/qatlib-metadata",
+          "ref": "v2026.12.10",
+          "paper_path": "metadata/papers/GaussBargmann25.json",
+          "lean_commit": "45bde4085356ecb88785aa20a26862a49f091875",
+          "rating_source": "paper_record"
+        },
+        {
+          "library": "QatlibQuantumOptics",
+          "paper_path": "metadata/papers/GaussBargmann25.json",
+          "lean_commit": "d7bef4af8a7821a661812609d2ca938ad1f23bb7",
+          "rating_source": "paper_record"
+        }
+      ]
+    }
+  ]
 }
